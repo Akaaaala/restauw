@@ -1,0 +1,2364 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maison Aurèle — Restaurant Gastronomique</title>
+    <meta name="description" content="Maison Aurèle — Cuisine gastronomique contemporaine. Produits de saison, créativité et élégance au cœur de Lyon.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        /* ============================================
+           CONFIGURATION — PERSONNALISATION RAPIDE
+           ============================================ */
+        :root {
+            --white: #FFFFFF;
+            --cream: #FAF8F5;
+            --cream-dark: #F2EDE6;
+            --sand: #E8E0D4;
+            --beige: #D4C9B8;
+            --stone: #B8AD9E;
+            --text: #2C2C2C;
+            --text-light: #6B6560;
+            --text-muted: #9B9490;
+            --accent: #B85C38;        /* terracotta */
+            --accent-hover: #A04E2E;
+            --olive: #6B7B5E;
+            --dark: #1A1A18;
+
+            --font-display: 'DM Serif Display', Georgia, serif;
+            --font-serif: 'Libre Baskerville', Georgia, serif;
+            --font-sans: 'Inter', -apple-system, sans-serif;
+
+            --section-spacing: clamp(100px, 14vw, 200px);
+            --max-width: 1400px;
+            --content-width: 780px;
+            --gutter: clamp(24px, 5vw, 80px);
+
+            --ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* ============================================
+           RESET
+           ============================================ */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 16px;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background: var(--cream);
+            color: var(--text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        ::selection {
+            background: var(--accent);
+            color: var(--white);
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        ul { list-style: none; }
+
+        .wrap {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 var(--gutter);
+        }
+
+        /* ============================================
+           PRELOADER
+           ============================================ */
+        .preloader {
+            position: fixed;
+            inset: 0;
+            background: var(--cream);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 1s var(--ease-out), visibility 1s;
+        }
+
+        .preloader.done {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .preloader__inner {
+            text-align: center;
+        }
+
+        .preloader__name {
+            font-family: var(--font-display);
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            color: var(--text);
+            opacity: 0;
+            animation: loaderFade 0.8s var(--ease) 0.2s forwards;
+        }
+
+        .preloader__bar {
+            width: 80px;
+            height: 1px;
+            background: var(--sand);
+            margin: 20px auto 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .preloader__bar::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--accent);
+            width: 0;
+            animation: barFill 1.8s var(--ease-out) 0.4s forwards;
+        }
+
+        @keyframes loaderFade {
+            to { opacity: 1; }
+        }
+        @keyframes barFill {
+            to { width: 100%; }
+        }
+
+        /* ============================================
+           NAVIGATION
+           ============================================ */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 900;
+            padding: 28px 0;
+            transition: all 0.6s var(--ease);
+        }
+
+        .nav.scrolled {
+            background: rgba(250, 248, 245, 0.95);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            padding: 18px 0;
+            box-shadow: 0 1px 0 var(--sand);
+        }
+
+        .nav__inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 var(--gutter);
+        }
+
+        .nav__logo {
+            font-family: var(--font-display);
+            font-size: clamp(1.1rem, 2vw, 1.4rem);
+            color: var(--text);
+            letter-spacing: 0.02em;
+        }
+
+        .nav__links {
+            display: flex;
+            align-items: center;
+            gap: clamp(24px, 3vw, 44px);
+        }
+
+        .nav__link {
+            font-family: var(--font-sans);
+            font-size: 0.75rem;
+            font-weight: 400;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--text-light);
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .nav__link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--accent);
+            transition: width 0.4s var(--ease-out);
+        }
+
+        .nav__link:hover {
+            color: var(--text);
+        }
+
+        .nav__link:hover::after {
+            width: 100%;
+        }
+
+        .nav__cta {
+            font-family: var(--font-sans);
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--white);
+            background: var(--text);
+            padding: 14px 32px;
+            border-radius: 0;
+            transition: all 0.4s var(--ease);
+        }
+
+        .nav__cta:hover {
+            background: var(--accent);
+        }
+
+        /* Burger */
+        .nav__burger {
+            display: none;
+            cursor: pointer;
+            padding: 10px;
+            z-index: 1001;
+        }
+
+        .nav__burger span {
+            display: block;
+            width: 24px;
+            height: 1.5px;
+            background: var(--text);
+            margin: 5px 0;
+            transition: all 0.4s var(--ease-out);
+            transform-origin: center;
+        }
+
+        .nav__burger.open span:nth-child(1) {
+            transform: rotate(45deg) translate(4px, 5px);
+        }
+
+        .nav__burger.open span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .nav__burger.open span:nth-child(3) {
+            transform: rotate(-45deg) translate(4px, -5px);
+        }
+
+        .nav__overlay {
+            position: fixed;
+            inset: 0;
+            background: var(--cream);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 28px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.5s var(--ease-out);
+            z-index: 999;
+        }
+
+        .nav__overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .nav__overlay a {
+            font-family: var(--font-display);
+            font-size: clamp(1.6rem, 4vw, 2.4rem);
+            color: var(--text);
+            opacity: 0;
+            transform: translateY(16px);
+            transition: opacity 0.4s, transform 0.4s var(--ease-out), color 0.3s;
+        }
+
+        .nav__overlay.open a {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .nav__overlay.open a:nth-child(1) { transition-delay: 0.05s; }
+        .nav__overlay.open a:nth-child(2) { transition-delay: 0.1s; }
+        .nav__overlay.open a:nth-child(3) { transition-delay: 0.15s; }
+        .nav__overlay.open a:nth-child(4) { transition-delay: 0.2s; }
+        .nav__overlay.open a:nth-child(5) { transition-delay: 0.25s; }
+        .nav__overlay.open a:nth-child(6) { transition-delay: 0.3s; }
+        .nav__overlay.open a:nth-child(7) { transition-delay: 0.35s; }
+
+        .nav__overlay a:hover {
+            color: var(--accent);
+        }
+
+        @media (max-width: 900px) {
+            .nav__links { display: none; }
+            .nav__cta.desk { display: none; }
+            .nav__burger { display: block; }
+        }
+
+        /* ============================================
+           HERO
+           ============================================ */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 0 var(--gutter) clamp(60px, 10vw, 120px);
+            overflow: hidden;
+        }
+
+        .hero__media {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+
+        .hero__media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transform: scale(1.06);
+            transition: opacity 1.2s var(--ease), transform 6s ease-out;
+        }
+
+        .hero__media img.loaded {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .hero__overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                180deg,
+                rgba(250,248,245,0) 0%,
+                rgba(250,248,245,0) 30%,
+                rgba(250,248,245,0.4) 60%,
+                rgba(250,248,245,0.92) 100%
+            );
+            z-index: 1;
+        }
+
+        .hero__content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+        }
+
+        .hero__label {
+            font-family: var(--font-sans);
+            font-size: 0.7rem;
+            font-weight: 400;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--text-light);
+            margin-bottom: 20px;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .hero__title {
+            font-family: var(--font-display);
+            font-size: clamp(3.2rem, 9vw, 8rem);
+            font-weight: 400;
+            line-height: 0.95;
+            color: var(--text);
+            margin-bottom: 24px;
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        .hero__title em {
+            font-style: italic;
+        }
+
+        .hero__desc {
+            font-family: var(--font-serif);
+            font-size: clamp(1rem, 1.5vw, 1.15rem);
+            font-weight: 400;
+            line-height: 1.8;
+            color: var(--text-light);
+            max-width: 520px;
+            margin-bottom: 40px;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .hero__actions {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            flex-wrap: wrap;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .btn {
+            font-family: var(--font-sans);
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 18px 44px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.4s var(--ease);
+            display: inline-block;
+        }
+
+        .btn--dark {
+            background: var(--text);
+            color: var(--white);
+        }
+
+        .btn--dark:hover {
+            background: var(--accent);
+        }
+
+        .btn--outline {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid var(--beige);
+        }
+
+        .btn--outline:hover {
+            border-color: var(--text);
+        }
+
+        .hero__scroll {
+            position: absolute;
+            right: var(--gutter);
+            bottom: clamp(40px, 6vw, 80px);
+            z-index: 2;
+            writing-mode: vertical-rl;
+            font-family: var(--font-sans);
+            font-size: 0.6rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .hero__scroll-dot {
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: var(--accent);
+            animation: pulse 2s ease infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(0.6); }
+        }
+
+        /* ============================================
+           REVEAL ANIMATION
+           ============================================ */
+        .r {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+        }
+
+        .r.v {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .r-img {
+            overflow: hidden;
+        }
+
+        .r-img img {
+            transform: scale(1.1);
+            transition: transform 1.2s var(--ease-out);
+        }
+
+        .r-img.v img {
+            transform: scale(1);
+        }
+
+        /* ============================================
+           SECTION LABELS
+           ============================================ */
+        .s-label {
+            font-family: var(--font-sans);
+            font-size: 0.65rem;
+            font-weight: 500;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 16px;
+        }
+
+        .s-title {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 5vw, 3.8rem);
+            font-weight: 400;
+            line-height: 1.15;
+            color: var(--text);
+        }
+
+        .s-title em {
+            font-style: italic;
+        }
+
+        /* ============================================
+           PHILOSOPHY
+           ============================================ */
+        .philosophy {
+            padding: var(--section-spacing) 0;
+        }
+
+        .philosophy__inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: clamp(48px, 8vw, 120px);
+            align-items: center;
+        }
+
+        .philosophy__text {
+            max-width: 520px;
+        }
+
+        .philosophy__body {
+            font-family: var(--font-serif);
+            font-size: clamp(1rem, 1.3vw, 1.1rem);
+            line-height: 2;
+            color: var(--text-light);
+            margin-top: 32px;
+        }
+
+        .philosophy__body + .philosophy__body {
+            margin-top: 20px;
+        }
+
+        .philosophy__accent {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-top: 48px;
+        }
+
+        .philosophy__accent-line {
+            width: 40px;
+            height: 1px;
+            background: var(--accent);
+        }
+
+        .philosophy__accent-text {
+            font-family: var(--font-sans);
+            font-size: 0.7rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .philosophy__image {
+            position: relative;
+        }
+
+        .philosophy__img-main {
+            aspect-ratio: 4/5;
+            overflow: hidden;
+        }
+
+        .philosophy__img-main img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s var(--ease);
+        }
+
+        .philosophy__img-main:hover img {
+            transform: scale(1.03);
+        }
+
+        .philosophy__img-small {
+            position: absolute;
+            bottom: -40px;
+            left: -40px;
+            width: 180px;
+            height: 220px;
+            overflow: hidden;
+            border: 6px solid var(--cream);
+        }
+
+        .philosophy__img-small img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        @media (max-width: 768px) {
+            .philosophy__inner {
+                grid-template-columns: 1fr;
+            }
+            .philosophy__img-small {
+                position: relative;
+                bottom: auto;
+                left: auto;
+                margin-top: -40px;
+                margin-left: 20px;
+                border-color: var(--cream);
+            }
+        }
+
+        /* ============================================
+           MARQUEE / STRIP
+           ============================================ */
+        .marquee {
+            overflow: hidden;
+            padding: 40px 0;
+            border-top: 1px solid var(--sand);
+            border-bottom: 1px solid var(--sand);
+            background: var(--white);
+        }
+
+        .marquee__track {
+            display: flex;
+            gap: 60px;
+            animation: marqueeScroll 30s linear infinite;
+            width: max-content;
+        }
+
+        .marquee__item {
+            font-family: var(--font-display);
+            font-size: clamp(1.2rem, 2.5vw, 2rem);
+            color: var(--beige);
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .marquee__item::after {
+            content: '·';
+            color: var(--accent);
+            font-size: 2em;
+            line-height: 0;
+        }
+
+        @keyframes marqueeScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* ============================================
+           CHEF
+           ============================================ */
+        .chef {
+            padding: var(--section-spacing) 0;
+            background: var(--white);
+        }
+
+        .chef__inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: clamp(48px, 8vw, 120px);
+            align-items: center;
+        }
+
+        .chef__image {
+            aspect-ratio: 3/4;
+            overflow: hidden;
+            order: 2;
+        }
+
+        .chef__image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s var(--ease);
+        }
+
+        .chef__image:hover img {
+            transform: scale(1.03);
+        }
+
+        .chef__content {
+            order: 1;
+            max-width: 500px;
+            justify-self: end;
+        }
+
+        .chef__quote {
+            font-family: var(--font-display);
+            font-size: clamp(1.3rem, 2.2vw, 1.8rem);
+            font-style: italic;
+            line-height: 1.6;
+            color: var(--text);
+            margin: 32px 0;
+            position: relative;
+            padding-left: 24px;
+            border-left: 2px solid var(--accent);
+        }
+
+        .chef__bio {
+            font-family: var(--font-serif);
+            font-size: clamp(0.95rem, 1.2vw, 1.05rem);
+            line-height: 1.9;
+            color: var(--text-light);
+        }
+
+        .chef__sig {
+            margin-top: 40px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .chef__sig-avatar {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .chef__sig-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .chef__sig-name {
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            color: var(--text);
+        }
+
+        .chef__sig-role {
+            font-family: var(--font-sans);
+            font-size: 0.7rem;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        @media (max-width: 768px) {
+            .chef__inner {
+                grid-template-columns: 1fr;
+            }
+            .chef__image { order: 1; }
+            .chef__content { order: 2; justify-self: start; }
+        }
+
+        /* ============================================
+           MENU
+           ============================================ */
+        .menu {
+            padding: var(--section-spacing) 0;
+            background: var(--cream);
+        }
+
+        .menu__header {
+            text-align: center;
+            max-width: var(--content-width);
+            margin: 0 auto clamp(48px, 6vw, 80px);
+        }
+
+        .menu__subtitle {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: 1rem;
+            color: var(--text-light);
+            margin-top: 16px;
+        }
+
+        .menu__tabs {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: clamp(40px, 5vw, 60px);
+            flex-wrap: wrap;
+        }
+
+        .menu__tab {
+            font-family: var(--font-sans);
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            background: none;
+            border: 1px solid transparent;
+            cursor: pointer;
+            padding: 10px 24px;
+            transition: all 0.3s;
+        }
+
+        .menu__tab:hover {
+            color: var(--text);
+        }
+
+        .menu__tab.active {
+            color: var(--text);
+            border-color: var(--text);
+        }
+
+        .menu__cat {
+            display: none;
+            max-width: 860px;
+            margin: 0 auto;
+        }
+
+        .menu__cat.active {
+            display: block;
+            animation: menuFade 0.5s var(--ease);
+        }
+
+        @keyframes menuFade {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .menu__item {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding: 28px 0;
+            border-bottom: 1px solid var(--sand);
+            gap: 20px;
+        }
+
+        .menu__item:first-child {
+            border-top: 1px solid var(--sand);
+        }
+
+        .menu__item-info {
+            flex: 1;
+        }
+
+        .menu__item-name {
+            font-family: var(--font-display);
+            font-size: clamp(1.1rem, 1.6vw, 1.35rem);
+            color: var(--text);
+            margin-bottom: 6px;
+        }
+
+        .menu__item-desc {
+            font-family: var(--font-serif);
+            font-size: 0.9rem;
+            font-style: italic;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .menu__item-price {
+            font-family: var(--font-sans);
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--accent);
+            white-space: nowrap;
+        }
+
+        .menu__note {
+            text-align: center;
+            margin-top: 48px;
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .menu__cta {
+            text-align: center;
+            margin-top: 56px;
+        }
+
+        /* ============================================
+           GALLERY
+           ============================================ */
+        .gallery {
+            padding: var(--section-spacing) 0 0;
+            overflow: hidden;
+        }
+
+        .gallery__header {
+            text-align: center;
+            margin-bottom: clamp(40px, 5vw, 64px);
+        }
+
+        .gallery__grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            grid-template-rows: auto;
+            gap: 16px;
+            padding: 0 16px;
+        }
+
+        .gallery__item {
+            overflow: hidden;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .gallery__item::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(44, 44, 44, 0);
+            transition: background 0.4s;
+        }
+
+        .gallery__item:hover::after {
+            background: rgba(44, 44, 44, 0.15);
+        }
+
+        .gallery__item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1s var(--ease-out);
+        }
+
+        .gallery__item:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery__item:nth-child(1) {
+            grid-column: 1 / 8;
+            aspect-ratio: 16/10;
+        }
+        .gallery__item:nth-child(2) {
+            grid-column: 8 / 13;
+            aspect-ratio: 4/5;
+        }
+        .gallery__item:nth-child(3) {
+            grid-column: 1 / 5;
+            aspect-ratio: 3/4;
+        }
+        .gallery__item:nth-child(4) {
+            grid-column: 5 / 9;
+            aspect-ratio: 1/1;
+        }
+        .gallery__item:nth-child(5) {
+            grid-column: 9 / 13;
+            aspect-ratio: 3/4;
+        }
+
+        @media (max-width: 768px) {
+            .gallery__grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .gallery__item {
+                grid-column: auto !important;
+                aspect-ratio: 1/1 !important;
+            }
+            .gallery__item:nth-child(1) {
+                grid-column: 1 / -1 !important;
+                aspect-ratio: 16/9 !important;
+            }
+        }
+
+        /* ============================================
+           EXPERIENCE
+           ============================================ */
+        .experience {
+            padding: var(--section-spacing) 0;
+            background: var(--white);
+        }
+
+        .experience__header {
+            text-align: center;
+            max-width: var(--content-width);
+            margin: 0 auto clamp(56px, 7vw, 96px);
+        }
+
+        .experience__subtitle {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: 1.05rem;
+            color: var(--text-light);
+            margin-top: 20px;
+            line-height: 1.7;
+        }
+
+        .experience__grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: clamp(24px, 3vw, 48px);
+        }
+
+        .experience__card {
+            text-align: center;
+            padding: clamp(32px, 4vw, 56px) clamp(16px, 2vw, 32px);
+            border: 1px solid var(--sand);
+            background: var(--cream);
+            transition: all 0.5s var(--ease);
+        }
+
+        .experience__card:hover {
+            border-color: var(--beige);
+            transform: translateY(-6px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.04);
+        }
+
+        .experience__card-num {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            color: var(--sand);
+            margin-bottom: 20px;
+            line-height: 1;
+        }
+
+        .experience__card-title {
+            font-family: var(--font-display);
+            font-size: clamp(1.15rem, 1.8vw, 1.4rem);
+            color: var(--text);
+            margin-bottom: 16px;
+        }
+
+        .experience__card-text {
+            font-family: var(--font-serif);
+            font-size: 0.9rem;
+            line-height: 1.8;
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 768px) {
+            .experience__grid {
+                grid-template-columns: 1fr;
+                max-width: 480px;
+                margin: 0 auto;
+            }
+        }
+
+        /* ============================================
+           WIDE IMAGE BREAK
+           ============================================ */
+        .wide-image {
+            width: 100%;
+            height: clamp(300px, 50vw, 600px);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .wide-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .wide-image__content {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(44, 44, 44, 0.3);
+        }
+
+        .wide-image__text {
+            text-align: center;
+            max-width: 600px;
+            padding: 0 var(--gutter);
+        }
+
+        .wide-image__quote {
+            font-family: var(--font-display);
+            font-size: clamp(1.5rem, 3.5vw, 2.8rem);
+            font-style: italic;
+            color: var(--white);
+            line-height: 1.4;
+        }
+
+        .wide-image__author {
+            font-family: var(--font-sans);
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.7);
+            margin-top: 24px;
+        }
+
+        /* ============================================
+           TESTIMONIALS
+           ============================================ */
+        .testimonials {
+            padding: var(--section-spacing) 0;
+            background: var(--cream);
+        }
+
+        .testimonials__header {
+            text-align: center;
+            margin-bottom: clamp(48px, 6vw, 80px);
+        }
+
+        .testimonials__grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: clamp(24px, 3vw, 40px);
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .testimonial {
+            background: var(--white);
+            padding: clamp(28px, 3vw, 44px);
+            border: 1px solid var(--sand);
+            transition: box-shadow 0.4s;
+        }
+
+        .testimonial:hover {
+            box-shadow: 0 12px 40px rgba(0,0,0,0.04);
+        }
+
+        .testimonial__stars {
+            display: flex;
+            gap: 2px;
+            margin-bottom: 20px;
+        }
+
+        .testimonial__stars svg {
+            width: 14px;
+            height: 14px;
+            fill: var(--accent);
+        }
+
+        .testimonial__text {
+            font-family: var(--font-serif);
+            font-size: 0.95rem;
+            font-style: italic;
+            line-height: 1.8;
+            color: var(--text-light);
+            margin-bottom: 24px;
+        }
+
+        .testimonial__author {
+            font-family: var(--font-sans);
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--text);
+        }
+
+        .testimonial__role {
+            font-family: var(--font-serif);
+            font-size: 0.8rem;
+            font-style: italic;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        @media (max-width: 768px) {
+            .testimonials__grid {
+                grid-template-columns: 1fr;
+                max-width: 500px;
+            }
+        }
+
+        /* ============================================
+           RESERVATION
+           ============================================ */
+        .reservation {
+            padding: var(--section-spacing) 0;
+            background: var(--white);
+        }
+
+        .reservation__inner {
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            gap: clamp(40px, 6vw, 100px);
+            align-items: start;
+        }
+
+        .reservation__info {
+            max-width: 480px;
+        }
+
+        .reservation__text {
+            font-family: var(--font-serif);
+            font-size: 1rem;
+            line-height: 1.9;
+            color: var(--text-light);
+            margin: 24px 0 48px;
+        }
+
+        .reservation__details {
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+
+        .reservation__detail {
+            display: flex;
+            gap: 16px;
+        }
+
+        .reservation__detail-icon {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+            margin-top: 3px;
+        }
+
+        .reservation__detail-icon svg {
+            width: 100%;
+            height: 100%;
+            stroke: var(--accent);
+            fill: none;
+            stroke-width: 1.5;
+        }
+
+        .reservation__detail-label {
+            font-family: var(--font-sans);
+            font-size: 0.6rem;
+            font-weight: 500;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .reservation__detail-value {
+            font-family: var(--font-serif);
+            font-size: 1rem;
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .reservation__detail-value a {
+            transition: color 0.3s;
+        }
+
+        .reservation__detail-value a:hover {
+            color: var(--accent);
+        }
+
+        /* Form */
+        .reservation__form {
+            background: var(--cream);
+            border: 1px solid var(--sand);
+            padding: clamp(28px, 4vw, 52px);
+        }
+
+        .reservation__form-title {
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+
+        .reservation__form-sub {
+            font-family: var(--font-serif);
+            font-size: 0.9rem;
+            font-style: italic;
+            color: var(--text-muted);
+            margin-bottom: 32px;
+        }
+
+        .f-group {
+            margin-bottom: 20px;
+        }
+
+        .f-label {
+            display: block;
+            font-family: var(--font-sans);
+            font-size: 0.6rem;
+            font-weight: 500;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .f-input,
+        .f-select,
+        .f-textarea {
+            width: 100%;
+            padding: 14px 16px;
+            background: var(--white);
+            border: 1px solid var(--sand);
+            color: var(--text);
+            font-family: var(--font-serif);
+            font-size: 0.95rem;
+            transition: border-color 0.3s;
+            outline: none;
+            border-radius: 0;
+            -webkit-appearance: none;
+        }
+
+        .f-input:focus,
+        .f-select:focus,
+        .f-textarea:focus {
+            border-color: var(--accent);
+        }
+
+        .f-input::placeholder,
+        .f-textarea::placeholder {
+            color: var(--stone);
+        }
+
+        .f-select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%23B85C38' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+        }
+
+        .f-select option {
+            background: var(--white);
+        }
+
+        .f-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .f-textarea {
+            resize: vertical;
+            min-height: 90px;
+        }
+
+        .f-submit {
+            width: 100%;
+            padding: 18px;
+            background: var(--text);
+            color: var(--white);
+            font-family: var(--font-sans);
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            transition: all 0.4s var(--ease);
+            margin-top: 8px;
+        }
+
+        .f-submit:hover {
+            background: var(--accent);
+        }
+
+        @media (max-width: 768px) {
+            .reservation__inner {
+                grid-template-columns: 1fr;
+            }
+            .f-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ============================================
+           MAP
+           ============================================ */
+        .map {
+            height: 420px;
+        }
+
+        .map iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            filter: saturate(0.3) contrast(1.1);
+            transition: filter 0.5s;
+        }
+
+        .map:hover iframe {
+            filter: saturate(0.7) contrast(1);
+        }
+
+        /* ============================================
+           FOOTER
+           ============================================ */
+        .footer {
+            padding: 80px 0 48px;
+            background: var(--dark);
+            color: rgba(255,255,255,0.6);
+        }
+
+        .footer__grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: clamp(32px, 4vw, 64px);
+            margin-bottom: 64px;
+        }
+
+        .footer__brand-name {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            color: var(--white);
+            margin-bottom: 16px;
+        }
+
+        .footer__brand-text {
+            font-family: var(--font-serif);
+            font-size: 0.9rem;
+            line-height: 1.8;
+            max-width: 300px;
+        }
+
+        .footer__social {
+            display: flex;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        .footer__social a {
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(255,255,255,0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .footer__social a:hover {
+            border-color: var(--accent);
+            background: rgba(184,92,56,0.1);
+        }
+
+        .footer__social svg {
+            width: 14px;
+            height: 14px;
+            fill: rgba(255,255,255,0.6);
+        }
+
+        .footer__social a:hover svg {
+            fill: var(--accent);
+        }
+
+        .footer__heading {
+            font-family: var(--font-sans);
+            font-size: 0.6rem;
+            font-weight: 500;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.3);
+            margin-bottom: 20px;
+        }
+
+        .footer__links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer__link {
+            font-family: var(--font-serif);
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .footer__link:hover {
+            color: var(--white);
+        }
+
+        .footer__bottom {
+            padding-top: 32px;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .footer__copy {
+            font-family: var(--font-sans);
+            font-size: 0.7rem;
+            letter-spacing: 0.05em;
+        }
+
+        .footer__legal {
+            display: flex;
+            gap: 24px;
+        }
+
+        .footer__legal a {
+            font-family: var(--font-sans);
+            font-size: 0.7rem;
+            letter-spacing: 0.05em;
+            transition: color 0.3s;
+        }
+
+        .footer__legal a:hover {
+            color: var(--white);
+        }
+
+        @media (max-width: 768px) {
+            .footer__grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .footer__grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ============================================
+           LIGHTBOX
+           ============================================ */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(250,248,245,0.96);
+            z-index: 9998;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s;
+            cursor: pointer;
+        }
+
+        .lightbox.on {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .lightbox img {
+            max-width: 88vw;
+            max-height: 84vh;
+            object-fit: contain;
+            transform: scale(0.95);
+            transition: transform 0.4s var(--ease-out);
+            box-shadow: 0 20px 80px rgba(0,0,0,0.1);
+        }
+
+        .lightbox.on img {
+            transform: scale(1);
+        }
+
+        .lightbox__x {
+            position: absolute;
+            top: 28px;
+            right: 28px;
+            width: 44px;
+            height: 44px;
+            border: 1px solid var(--sand);
+            background: var(--white);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: border-color 0.3s;
+        }
+
+        .lightbox__x:hover {
+            border-color: var(--accent);
+        }
+
+        .lightbox__x svg {
+            width: 16px;
+            height: 16px;
+            stroke: var(--text);
+            fill: none;
+            stroke-width: 1.5;
+        }
+
+        /* ============================================
+           SCROLL OFFSET
+           ============================================ */
+        section[id] {
+            scroll-margin-top: 80px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PRELOADER -->
+    <div class="preloader" id="preloader">
+        <div class="preloader__inner">
+            <div class="preloader__name">Maison Aurèle</div>
+            <div class="preloader__bar"></div>
+        </div>
+    </div>
+
+    <!-- NAVIGATION -->
+    <nav class="nav" id="nav">
+        <div class="nav__inner">
+            <a href="#" class="nav__logo">Maison Aurèle</a>
+            <div class="nav__links">
+                <a href="#philosophy" class="nav__link">Philosophie</a>
+                <a href="#chef" class="nav__link">Le Chef</a>
+                <a href="#menu" class="nav__link">Carte</a>
+                <a href="#gallery" class="nav__link">Galerie</a>
+                <a href="#experience" class="nav__link">Expérience</a>
+                <a href="#reservation" class="nav__link">Contact</a>
+                <a href="#reservation" class="nav__cta desk">Réserver</a>
+            </div>
+            <div class="nav__burger" id="burger">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+        <div class="nav__overlay" id="overlay">
+            <a href="#philosophy">Philosophie</a>
+            <a href="#chef">Le Chef</a>
+            <a href="#menu">La Carte</a>
+            <a href="#gallery">Galerie</a>
+            <a href="#experience">Expérience</a>
+            <a href="#testimonials">Avis</a>
+            <a href="#reservation">Réserver</a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="hero">
+        <div class="hero__media">
+            <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?w=1920&q=85" alt="Cuisine gastronomique contemporaine" id="heroImg">
+            <div class="hero__overlay"></div>
+        </div>
+        <div class="hero__content">
+            <p class="hero__label">Restaurant Gastronomique — Lyon</p>
+            <h1 class="hero__title">Maison<br><em>Aurèle</em></h1>
+            <p class="hero__desc">Une cuisine d'auteur qui célèbre le terroir, la saison et l'émotion. Chaque assiette est une invitation au voyage.</p>
+            <div class="hero__actions">
+                <a href="#reservation" class="btn btn--dark">Réserver une table</a>
+                <a href="#menu" class="btn btn--outline">Découvrir la carte</a>
+            </div>
+        </div>
+        <div class="hero__scroll">
+            <span>Scroll</span>
+            <div class="hero__scroll-dot"></div>
+        </div>
+    </section>
+
+    <!-- PHILOSOPHY -->
+    <section class="philosophy" id="philosophy">
+        <div class="wrap">
+            <div class="philosophy__inner">
+                <div class="philosophy__text r">
+                    <p class="s-label">Notre Philosophie</p>
+                    <h2 class="s-title">Le produit au cœur<br>de chaque <em>création</em></h2>
+                    <p class="philosophy__body">Chez Maison Aurèle, nous croyons que la grande cuisine naît de la simplicité. Nos assiettes sont le reflet d'un engagement profond envers les producteurs locaux, les saisons et le respect de la matière première.</p>
+                    <p class="philosophy__body">Chaque plat raconte l'histoire d'un terroir, d'un savoir-faire, d'une rencontre. Nous ne cherchons pas l'artifice mais l'émotion pure — celle qui naît quand le goût atteint sa forme la plus juste.</p>
+                    <div class="philosophy__accent">
+                        <div class="philosophy__accent-line"></div>
+                        <span class="philosophy__accent-text">Depuis 2016 à Lyon</span>
+                    </div>
+                </div>
+                <div class="philosophy__image r">
+                    <div class="philosophy__img-main r-img">
+                        <img src="https://images.unsplash.com/photo-1546039907-7fa05f864c02?w=800&q=80" alt="Plat gastronomique de saison" loading="lazy">
+                    </div>
+                    <div class="philosophy__img-small">
+                        <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=400&q=80" alt="Préparation en cuisine" loading="lazy">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee">
+        <div class="marquee__track">
+            <span class="marquee__item">Produits de Saison</span>
+            <span class="marquee__item">Terroir Français</span>
+            <span class="marquee__item">Cuisine d'Auteur</span>
+            <span class="marquee__item">Menu Dégustation</span>
+            <span class="marquee__item">Cave d'Exception</span>
+            <span class="marquee__item">Étoilé Michelin</span>
+            <span class="marquee__item">Produits de Saison</span>
+            <span class="marquee__item">Terroir Français</span>
+            <span class="marquee__item">Cuisine d'Auteur</span>
+            <span class="marquee__item">Menu Dégustation</span>
+            <span class="marquee__item">Cave d'Exception</span>
+            <span class="marquee__item">Étoilé Michelin</span>
+        </div>
+    </div>
+
+    <!-- CHEF -->
+    <section class="chef" id="chef">
+        <div class="wrap">
+            <div class="chef__inner">
+                <div class="chef__content r">
+                    <p class="s-label">Le Chef</p>
+                    <h2 class="s-title">Aurèle<br><em>Fontaine</em></h2>
+                    <blockquote class="chef__quote">
+                        « Je cuisine comme j'aime vivre — avec sincérité, curiosité et un profond respect pour ce que la nature nous offre. »
+                    </blockquote>
+                    <p class="chef__bio">Formé auprès des plus grands noms de la gastronomie française et japonaise, le Chef Aurèle Fontaine a développé une cuisine personnelle où la technique s'efface devant l'émotion. Ses plats, épurés et précis, sont autant de tableaux vivants qui célèbrent la beauté du produit brut.</p>
+                    <div class="chef__sig">
+                        <div class="chef__sig-avatar">
+                            <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?w=120&q=80" alt="Chef Aurèle Fontaine" loading="lazy">
+                        </div>
+                        <div>
+                            <div class="chef__sig-name">Aurèle Fontaine</div>
+                            <div class="chef__sig-role">Chef Exécutif & Fondateur</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="chef__image r r-img">
+                    <img src="https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?w=800&q=80" alt="Chef Aurèle Fontaine en cuisine" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MENU -->
+    <section class="menu" id="menu">
+        <div class="wrap">
+            <div class="menu__header r">
+                <p class="s-label">La Carte</p>
+                <h2 class="s-title">Nos Créations de <em>Saison</em></h2>
+                <p class="menu__subtitle">Menu susceptible d'évoluer selon les arrivages et l'inspiration du chef</p>
+            </div>
+
+            <div class="menu__tabs r">
+                <button class="menu__tab active" data-tab="starters">Entrées</button>
+                <button class="menu__tab" data-tab="mains">Plats</button>
+                <button class="menu__tab" data-tab="desserts">Desserts</button>
+                <button class="menu__tab" data-tab="tasting">Dégustation</button>
+            </div>
+
+            <div class="menu__cat active" id="cat-starters">
+                <div class="menu__item">
+                    <div class="menu__item-info">
+                        <div class="menu__item-name">Ceviche de Daurade Royale</div>
+                        <p class="menu__item-desc">Lait de tigre au yuzu, avocat, radis croquant, fleurs de coriandre</p>
+                    </div>
+                    <span class="menu__item-price">34 €</span>
+                </div>
+                <div class="menu__item">
+                    <div class="menu__item-info">
+                        <div class="menu__item-name">Œuf Bio Parfait</div>
+                        <p class="menu__item-desc">Crème de topinambour, noisettes torréfiées, truffe d'hiver</p>
+                    </div>
+                    <span class="menu__item-price">38 €</span>
+                </div>
+                <div class="menu__item">
+                    <div class="menu__item-info">
+                        <div class="menu__item-name">Betterave du Jardin</div>
+                        <p class="menu__item-desc">Déclinée en trois textures, chèvre frais, vinaigrette à l'estragon</p>
+                    </div>
+                    <span class="menu__item-price">28 €</span>
+                </div>
+                <div class="menu__item">
+                    <div class="menu__item-info">
+                        <div class="menu__item-name">Foie Gras de Canard</div>
+                        <p class="menu__item-desc">Confit maison, chutney de coings, pain brioché toasté</p>
+                    </div>
+                    <span class="menu__item-price">42 €</span>
+                </div>
+            </div>
+
+            <div class="menu__cat" id="cat-mains">
+                <div class="menu__item">
+                    <div class="menu__item-info">
+                        <div class="menu__item-name">Filet de Bœuf Aubrac</div>
+                        <p class="menu__item-desc">Maturé 45 jours, jus au thym, pomme de terre fumée, légumes racines</p>
+                    </div>
+                    <span class="menu__item-price">68 €</span>
+                </div>
+                <div class="menu__item">
+                    <div class="menu__item-info">
+                        <div class="menu__item-name">Turbot Sauvage Rôti</div>
+                        <p class="menu__item-desc">Beurre noisette aux câpres, artichaut poivrade, jus de coquillages</p>
+                    </div>
+                    <span class="menu__item-price">62 €</span>
+                </div>
+                <div class="menu__item">
+                    <div class="menu__item-info">
+                        <div class="menu__item-name">Canard de Challans</div>
+                        <p class="menu__item-desc">Rôti entier pour deux, navets glacés, sauce bigarade</p>
+                    </div>
+                    <span class="menu__item-price">56 €</span>
+                </div>
+                <div class="menu__item">
+                    <div class="menu__item-info">
+                        <div class="menu__item-name">Risotto aux Cèpes</div>
+                        <p class="menu__item-desc">Carnaroli crémeux, champignons cueillis du matin, parmesan affiné 36 mois</p>
+                    </div>
+                    <span class="menu__item-price">44 €</span>
+                </div>
+            </div>
+
+            <div class="menu__cat" id="cat-desserts">
+                <div class="menu__item">
+                    <div class="menu__item-info">
+                        <div class="menu__item-name">Tarte Fine aux Pommes</div>
+                        <p class="menu__item-desc">Pommes caramélisées, glace vanille de Madagascar, caramel au beurre salé</p>
+                    </div>
+                    <span class="menu__item-price">24 €</span>
+                </div>
+                <div class="menu__item">
+                    <div class="menu__item-info">
+                        <div class="menu__item-name">Chocolat Grand Cru</div>
+                        <p class="menu__item-desc">Mousse aérienne, croustillant praliné, sorbet cacao amer</p>
+                    </div>
+                    <span class="menu__item-price">26 €</span>
+                </div>
+                <div class="menu__item">
+                    <div class="menu__item-info">
+                        <div class="menu__item-name">Vacherin aux Agrumes</div>
+                        <p class="menu__item-desc">Meringue craquante, crème diplomate, suprêmes d'agrumes de Corse</p>
+                    </div>
+                    <span class="menu__item-price">22 €</span>
+                </div>
+                <div class="menu__item">
+                    <div class="menu__item-info">
+                        <div class="menu__item-name">Fromages Affinés</div>
+                        <p class="menu__item-desc">Plateau de cinq fromages sélectionnés par notre maître fromager</p>
+                    </div>
+                    <span class="menu__item-price">28 €</span>
+                </div>
+            </div>
+
+            <div class="menu__cat" id="cat-tasting">
+                <div class="menu__item">
+                    <div class="menu__item-info">
+                        <div class="menu__item-name">Menu Découverte — 5 temps</div>
+                        <p class="menu__item-desc">Parcours du chef en cinq actes, au gré des saisons et de l'inspiration du moment</p>
+                    </div>
+                    <span class="menu__item-price">95 €</span>
+                </div>
+                <div class="menu__item">
+                    <div class="menu__item-info">
+                        <div class="menu__item-name">Menu Signature — 8 temps</div>
+                        <p class="menu__item-desc">L'expérience complète Maison Aurèle. Huit créations qui racontent notre histoire</p>
+                    </div>
+                    <span class="menu__item-price">145 €</span>
+                </div>
+                <div class="menu__item">
+                    <div class="menu__item-info">
+                        <div class="menu__item-name">Accord Mets & Vins</div>
+                        <p class="menu__item-desc">Sélection de notre sommelier pour accompagner votre menu dégustation</p>
+                    </div>
+                    <span class="menu__item-price">+ 65 €</span>
+                </div>
+                <div class="menu__item">
+                    <div class="menu__item-info">
+                        <div class="menu__item-name">Menu Végétal — 6 temps</div>
+                        <p class="menu__item-desc">Notre vision 100% végétale. Légumes du potager, herbes sauvages, créativité sans limite</p>
+                    </div>
+                    <span class="menu__item-price">110 €</span>
+                </div>
+            </div>
+
+            <p class="menu__note r">Les prix sont en euros TTC. Nos plats peuvent contenir des allergènes — notre équipe est à votre disposition.</p>
+
+            <div class="menu__cta r">
+                <a href="#reservation" class="btn btn--dark">Réserver une table</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="gallery" id="gallery">
+        <div class="wrap">
+            <div class="gallery__header r">
+                <p class="s-label">Galerie</p>
+                <h2 class="s-title">Instants <em>capturés</em></h2>
+            </div>
+        </div>
+        <div class="gallery__grid">
+            <div class="gallery__item r-img r">
+                <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1200&q=80" alt="Salle du restaurant Maison Aurèle" loading="lazy">
+            </div>
+            <div class="gallery__item r-img r">
+                <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=800&q=80" alt="Entrée gastronomique" loading="lazy">
+            </div>
+            <div class="gallery__item r-img r">
+                <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=800&q=80" alt="Ambiance intérieure" loading="lazy">
+            </div>
+            <div class="gallery__item r-img r">
+                <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800&q=80" alt="Plat signature du chef" loading="lazy">
+            </div>
+            <div class="gallery__item r-img r">
+                <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?w=800&q=80" alt="Dessert artistique" loading="lazy">
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="experience" id="experience">
+        <div class="wrap">
+            <div class="experience__header r">
+                <p class="s-label">L'Expérience</p>
+                <h2 class="s-title">Bien plus qu'un <em>repas</em></h2>
+                <p class="experience__subtitle">Chaque détail est pensé pour transformer votre dîner en un moment de grâce — de l'accueil au dernier café.</p>
+            </div>
+
+            <div class="experience__grid">
+                <div class="experience__card r">
+                    <div class="experience__card-num">01</div>
+                    <h3 class="experience__card-title">Cuisine Vivante</h3>
+                    <p class="experience__card-text">Des produits cueillis le matin, des créations qui changent au fil des semaines. Ici, la carte s'écrit chaque jour.</p>
+                </div>
+                <div class="experience__card r" style="transition-delay: 0.12s;">
+                    <div class="experience__card-num">02</div>
+                    <h3 class="experience__card-title">Service Attentionné</h3>
+                    <p class="experience__card-text">Discret et chaleureux, notre service allie professionnalisme et humanité pour un moment en toute sérénité.</p>
+                </div>
+                <div class="experience__card r" style="transition-delay: 0.24s;">
+                    <div class="experience__card-num">03</div>
+                    <h3 class="experience__card-title">Cadre Épuré</h3>
+                    <p class="experience__card-text">Matériaux naturels, lumière douce, design contemporain. Un espace pensé pour le bien-être et la convivialité.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WIDE IMAGE -->
+    <div class="wide-image">
+        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1920&q=80" alt="Vue intérieure du restaurant" loading="lazy">
+        <div class="wide-image__content">
+            <div class="wide-image__text r">
+                <p class="wide-image__quote">« La cuisine est l'art de transformer l'ordinaire en extraordinaire. »</p>
+                <p class="wide-image__author">Aurèle Fontaine</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonials" id="testimonials">
+        <div class="wrap">
+            <div class="testimonials__header r">
+                <p class="s-label">Témoignages</p>
+                <h2 class="s-title">Ce qu'ils en <em>disent</em></h2>
+            </div>
+
+            <div class="testimonials__grid">
+                <div class="testimonial r">
+                    <div class="testimonial__stars">
+                        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    </div>
+                    <p class="testimonial__text">« Une expérience culinaire d'une rare élégance. Le menu dégustation est un voyage sensoriel que je recommande les yeux fermés. Chaque assiette était un petit chef-d'œuvre. »</p>
+                    <div class="testimonial__author">Sophie Marchand</div>
+                    <div class="testimonial__role">Journaliste gastronomique</div>
+                </div>
+
+                <div class="testimonial r" style="transition-delay: 0.12s;">
+                    <div class="testimonial__stars">
+                        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    </div>
+                    <p class="testimonial__text">« Le meilleur repas de notre vie. Mon mari et moi avons fêté nos 20 ans de mariage ici et l'équipe a rendu cette soirée absolument magique. Merci infiniment. »</p>
+                    <div class="testimonial__author">Claire & Mathieu Dupont</div>
+                    <div class="testimonial__role">Clients fidèles depuis 2018</div>
+                </div>
+
+                <div class="testimonial r" style="transition-delay: 0.24s;">
+                    <div class="testimonial__stars">
+                        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    </div>
+                    <p class="testimonial__text">« En tant que chef, je suis rarement surpris. Aurèle Fontaine a ce talent rare de créer des émotions à travers des plats d'une simplicité trompeuse. Un grand cuisinier. »</p>
+                    <div class="testimonial__author">Thomas Kessler</div>
+                    <div class="testimonial__role">Chef étoilé, Strasbourg</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RESERVATION -->
+    <section class="reservation" id="reservation">
+        <div class="wrap">
+            <div class="reservation__inner">
+                <div class="reservation__info r">
+                    <p class="s-label">Réservation</p>
+                    <h2 class="s-title">Votre table<br>vous <em>attend</em></h2>
+                    <p class="reservation__text">Pour garantir une expérience d'exception, nous vous invitons à réserver votre table à l'avance. Notre équipe se fera un plaisir de personnaliser votre soirée.</p>
+
+                    <div class="reservation__details">
+                        <div class="reservation__detail">
+                            <div class="reservation__detail-icon">
+                                <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            </div>
+                            <div>
+                                <div class="reservation__detail-label">Adresse</div>
+                                <div class="reservation__detail-value">18 Rue de la République<br>69002 Lyon, France</div>
+                            </div>
+                        </div>
+                        <div class="reservation__detail">
+                            <div class="reservation__detail-icon">
+                                <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                            </div>
+                            <div>
+                                <div class="reservation__detail-label">Téléphone</div>
+                                <div class="reservation__detail-value"><a href="tel:+33472123456">+33 4 72 12 34 56</a></div>
+                            </div>
+                        </div>
+                        <div class="reservation__detail">
+                            <div class="reservation__detail-icon">
+                                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                            </div>
+                            <div>
+                                <div class="reservation__detail-label">Horaires</div>
+                                <div class="reservation__detail-value">
+                                    Mercredi — Samedi<br>
+                                    Déjeuner 12h — 14h · Dîner 19h — 22h<br>
+                                    Dimanche : Brunch 11h — 15h
+                                </div>
+                            </div>
+                        </div>
+                        <div class="reservation__detail">
+                            <div class="reservation__detail-icon">
+                                <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                            </div>
+                            <div>
+                                <div class="reservation__detail-label">Email</div>
+                                <div class="reservation__detail-value"><a href="mailto:bonjour@maisonaurele.fr">bonjour@maisonaurele.fr</a></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reservation__form r">
+                    <h3 class="reservation__form-title">Réserver une Table</h3>
+                    <p class="reservation__form-sub">Remplissez le formulaire ci-dessous et nous vous confirmerons votre réservation sous 24h.</p>
+                    <form id="reservationForm">
+                        <div class="f-row">
+                            <div class="f-group">
+                                <label class="f-label" for="fname">Prénom</label>
+                                <input class="f-input" type="text" id="fname" placeholder="Votre prénom" required>
+                            </div>
+                            <div class="f-group">
+                                <label class="f-label" for="lname">Nom</label>
+                                <input class="f-input" type="text" id="lname" placeholder="Votre nom" required>
+                            </div>
+                        </div>
+                        <div class="f-row">
+                            <div class="f-group">
+                                <label class="f-label" for="email">Email</label>
+                                <input class="f-input" type="email" id="email" placeholder="votre@email.com" required>
+                            </div>
+                            <div class="f-group">
+                                <label class="f-label" for="phone">Téléphone</label>
+                                <input class="f-input" type="tel" id="phone" placeholder="+33 6 00 00 00 00">
+                            </div>
+                        </div>
+                        <div class="f-row">
+                            <div class="f-group">
+                                <label class="f-label" for="date">Date</label>
+                                <input class="f-input" type="date" id="date" required>
+                            </div>
+                            <div class="f-group">
+                                <label class="f-label" for="time">Heure</label>
+                                <select class="f-select" id="time">
+                                    <option value="">Choisir</option>
+                                    <option value="12:00">12h00</option>
+                                    <option value="12:30">12h30</option>
+                                    <option value="13:00">13h00</option>
+                                    <option value="19:00">19h00</option>
+                                    <option value="19:30">19h30</option>
+                                    <option value="20:00">20h00</option>
+                                    <option value="20:30">20h30</option>
+                                    <option value="21:00">21h00</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="f-row">
+                            <div class="f-group">
+                                <label class="f-label" for="guests">Convives</label>
+                                <select class="f-select" id="guests">
+                                    <option value="">Nombre</option>
+                                    <option>1</option>
+                                    <option>2</option>
+                                    <option>3</option>
+                                    <option>4</option>
+                                    <option>5</option>
+                                    <option>6</option>
+                                    <option value="7+">7+</option>
+                                </select>
+                            </div>
+                            <div class="f-group">
+                                <label class="f-label" for="occasion">Occasion</label>
+                                <select class="f-select" id="occasion">
+                                    <option value="">Aucune</option>
+                                    <option>Anniversaire</option>
+                                    <option>Dîner d'affaires</option>
+                                    <option>Célébration</option>
+                                    <option>Autre</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="f-group">
+                            <label class="f-label" for="msg">Remarques</label>
+                            <textarea class="f-textarea" id="msg" placeholder="Allergies, préférences, demandes..."></textarea>
+                        </div>
+                        <button type="submit" class="f-submit">Confirmer la réservation</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAP -->
+    <div class="map">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2783.7!2d4.835!3d45.757!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0!2sRue+de+la+R%C3%A9publique+Lyon!5e0!3m2!1sfr!2sfr!4v1" allowfullscreen="" loading="lazy" title="Localisation Maison Aurèle"></iframe>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="wrap">
+            <div class="footer__grid">
+                <div>
+                    <div class="footer__brand-name">Maison Aurèle</div>
+                    <p class="footer__brand-text">Cuisine gastronomique contemporaine à Lyon. Une expérience culinaire où chaque détail compte.</p>
+                    <div class="footer__social">
+                        <a href="#" aria-label="Instagram">
+                            <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="17.5" cy="6.5" r="1.5"/></svg>
+                        </a>
+                        <a href="#" aria-label="Facebook">
+                            <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="footer__heading">Navigation</div>
+                    <div class="footer__links">
+                        <a href="#philosophy" class="footer__link">Philosophie</a>
+                        <a href="#chef" class="footer__link">Le Chef</a>
+                        <a href="#menu" class="footer__link">La Carte</a>
+                        <a href="#gallery" class="footer__link">Galerie</a>
+                        <a href="#reservation" class="footer__link">Réservation</a>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="footer__heading">Horaires</div>
+                    <div class="footer__links">
+                        <span class="footer__link">Mercredi — Samedi</span>
+                        <span class="footer__link">12h — 14h / 19h — 22h</span>
+                        <span class="footer__link" style="margin-top: 8px;">Dimanche</span>
+                        <span class="footer__link">Brunch 11h — 15h</span>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="footer__heading">Contact</div>
+                    <div class="footer__links">
+                        <a href="tel:+33472123456" class="footer__link">+33 4 72 12 34 56</a>
+                        <a href="mailto:bonjour@maisonaurele.fr" class="footer__link">bonjour@maisonaurele.fr</a>
+                        <span class="footer__link">18 Rue de la République</span>
+                        <span class="footer__link">69002 Lyon</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer__bottom">
+                <span class="footer__copy">&copy; 2024 Maison Aurèle — Tous droits réservés</span>
+                <div class="footer__legal">
+                    <a href="#">Mentions légales</a>
+                    <a href="#">Confidentialité</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- LIGHTBOX -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox__x" id="lbClose">
+            <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+        <img src="" alt="" id="lbImg">
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+    /* ============================================
+       CONFIGURATION — MODIFIABLE
+       ============================================ */
+    const CONFIG = {
+        restaurantName: "Maison Aurèle",
+        tagline: "Restaurant Gastronomique",
+        cuisine: "Cuisine gastronomique contemporaine",
+        chefName: "Aurèle Fontaine",
+        address: { street: "18 Rue de la République", city: "69002 Lyon, France" },
+        phone: "+33 4 72 12 34 56",
+        email: "bonjour@maisonaurele.fr",
+        hours: {
+            days: "Mercredi — Samedi",
+            lunch: "12h — 14h",
+            dinner: "19h — 22h",
+            special: "Dimanche : Brunch 11h — 15h"
+        },
+        socialLinks: {
+            instagram: "#",
+            facebook: "#"
+        }
+    };
+
+    /* ============================================
+       PRELOADER
+       ============================================ */
+    window.addEventListener('load', () => {
+        setTimeout(() => {
+            document.getElementById('preloader').classList.add('done');
+            // Hero image fade
+            const heroImg = document.getElementById('heroImg');
+            if (heroImg.complete) {
+                heroImg.classList.add('loaded');
+            } else {
+                heroImg.onload = () => heroImg.classList.add('loaded');
+            }
+            animateHero();
+        }, 2000);
+    });
+
+    function animateHero() {
+        const els = ['.hero__label', '.hero__title', '.hero__desc', '.hero__actions'];
+        els.forEach((s, i) => {
+            setTimeout(() => {
+                const el = document.querySelector(s);
+                if (el) {
+                    el.style.transition = 'opacity 0.9s cubic-bezier(0.25,0.46,0.45,0.94), transform 0.9s cubic-bezier(0.25,0.46,0.45,0.94)';
+                    el.style.opacity = '1';
+                    el.style.transform = 'translateY(0)';
+                }
+            }, 200 + i * 180);
+        });
+    }
+
+    /* ============================================
+       NAV SCROLL
+       ============================================ */
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+        nav.classList.toggle('scrolled', window.scrollY > 60);
+    }, { passive: true });
+
+    /* ============================================
+       BURGER MENU
+       ============================================ */
+    const burger = document.getElementById('burger');
+    const overlay = document.getElementById('overlay');
+
+    burger.addEventListener('click', () => {
+        burger.classList.toggle('open');
+        overlay.classList.toggle('open');
+        document.body.style.overflow = overlay.classList.contains('open') ? 'hidden' : '';
+    });
+
+    overlay.querySelectorAll('a').forEach(a => {
+        a.addEventListener('click', () => {
+            burger.classList.remove('open');
+            overlay.classList.remove('open');
+            document.body.style.overflow = '';
+        });
+    });
+
+    /* ============================================
+       SCROLL REVEAL
+       ============================================ */
+    const obs = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+            if (e.isIntersecting) {
+                e.target.classList.add('v');
+                obs.unobserve(e.target);
+            }
+        });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.r, .r-img').forEach(el => obs.observe(el));
+
+    /* ============================================
+       MENU TABS
+       ============================================ */
+    const tabs = document.querySelectorAll('.menu__tab');
+    const cats = document.querySelectorAll('.menu__cat');
+
+    tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            tabs.forEach(t => t.classList.remove('active'));
+            cats.forEach(c => c.classList.remove('active'));
+            tab.classList.add('active');
+            document.getElementById('cat-' + tab.dataset.tab).classList.add('active');
+        });
+    });
+
+    /* ============================================
+       GALLERY LIGHTBOX
+       ============================================ */
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lbImg');
+    const lbClose = document.getElementById('lbClose');
+
+    document.querySelectorAll('.gallery__item').forEach(item => {
+        item.addEventListener('click', () => {
+            const img = item.querySelector('img');
+            lbImg.src = img.src;
+            lbImg.alt = img.alt;
+            lb.classList.add('on');
+            document.body.style.overflow = 'hidden';
+        });
+    });
+
+    function closeLb() {
+        lb.classList.remove('on');
+        document.body.style.overflow = '';
+    }
+
+    lbClose.addEventListener('click', e => { e.stopPropagation(); closeLb(); });
+    lb.addEventListener('click', closeLb);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
+
+    /* ============================================
+       RESERVATION FORM
+       ============================================ */
+    document.getElementById('reservationForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const btn = e.target.querySelector('.f-submit');
+        const orig = btn.textContent;
+        btn.textContent = 'Réservation envoyée !';
+        btn.style.background = 'var(--olive)';
+        setTimeout(() => {
+            btn.textContent = orig;
+            btn.style.background = '';
+            e.target.reset();
+        }, 3000);
+    });
+
+    /* ============================================
+       SMOOTH SCROLL
+       ============================================ */
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', function(e) {
+            e.preventDefault();
+            const t = document.querySelector(this.getAttribute('href'));
+            if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+    });
+    </script>
+</body>
+</html>
